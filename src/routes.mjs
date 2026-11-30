@@ -13,6 +13,9 @@
 
 export const SITE = "https://boxe-toulouse.com";
 
+/* Les partenaires du réseau (page /partenaires/, 30/11/2026) : leurs logos entrent au plan d’images. */
+import PARTENAIRES from "./partenaires.json" with { type: "json" };
+
 /* ---------------------------------------------------------------------
    L'INVENTAIRE DES PHOTOS.
 
@@ -136,6 +139,17 @@ export const ROUTES = [
     priority: "0.3",
     changefreq: "yearly",
     images: [],
+  },
+  {
+    /* Les six partenaires du réseau (30/11/2026) : l’affiche « Merci à nos
+       partenaires », puis le logo de chacun, légendé par sa présentation. */
+    path: "/partenaires/",
+    priority: "0.4",
+    changefreq: "monthly",
+    images: [
+      ["/assets/img/min/partenaires/affiche-merci-a-nos-partenaires.webp", "Merci à nos partenaires — Boxing Center", "L’affiche des six partenaires du Boxing Center : Karting 2 Muret, Agest, Tutti Pizza, ISP Nettoyage, Hôtel L’Hotan et O2."],
+      ...PARTENAIRES.partenaires.map((p) => [`/assets/img/min/partenaires/logo-${p.id}.webp`, `${p.nom} — partenaire du Boxing Center`, p.texte]),
+    ],
   },
 ];
 
